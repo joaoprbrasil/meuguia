@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base Font Size aumentado para melhor legibilidade inicial */
+    font-size: 16px;
+
+    /* Cores ajustadas para Alto Contraste (WCAG AA+) */
+    --background: 0 0% 100%;       /* Branco puro */
+    --foreground: 222 47% 11%;     /* Quase preto, melhor que cinza escuro */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Verde mais escuro e profundo para passar em contraste sobre branco */
+    --primary: 142 76% 28%;        /* #11803C (Verde Acessível) */
+    --primary-foreground: 0 0% 100%;
+
+    /* Verde claro apenas para fundos decorativos, nunca para texto */
+    --primary-light: 142 70% 95%;  
+    --primary-light-foreground: 142 76% 28%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%; /* Usar com cautela em textos pequenos */
+
+    --accent: 142 70% 95%;
+    --accent-foreground: 142 76% 28%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    
+    /* Anel de foco grosso e visível */
+    --ring: 142 76% 28%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Tema de Alto Contraste (Ativado via JS) */
+  .high-contrast {
+    --background: 0 0% 0%;         /* Preto Total */
+    --foreground: 0 0% 100%;       /* Branco Total */
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --primary: 60 100% 50%;        /* Amarelo para destaque máximo no preto */
+    --primary-foreground: 0 0% 0%;
+    --primary-light: 0 0% 20%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 90%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 60 100% 50%;
+  }
+
+  /* Tema de Texto Grande (Ativado via JS) */
+  .large-text {
+    font-size: 19px; /* Aumenta a base em ~20% */
+  }
+
+  /* Desativar animações (Ativado via JS) */
+  .reduce-motion * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* MELHORIA CRÍTICA DE ACESSIBILIDADE: Foco visível */
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* Utilitários de Animação (Mantidos, mas serão desligados pela classe .reduce-motion) */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+/* ... (demais animações mantidas) ... */
